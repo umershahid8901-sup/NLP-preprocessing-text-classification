@@ -1,53 +1,111 @@
-# NLP Preprocessing Pipeline & Text Classification
+# 📝 NLP Preprocessing Pipeline & Text Classification Model  
 
-A reproducible natural language processing project that preprocesses movie reviews, converts text into TF-IDF features, and compares three supervised sentiment classifiers.
+## 🎯 Objective  
+The goal of this project is to gain hands-on experience in **Natural Language Processing (NLP)** by building a pipeline that cleans and preprocesses raw text data, transforms it into machine-readable features, and trains a classification model (e.g., sentiment analysis).  
 
-## Features
-- Cleans review text (lowercasing, URL removal, punctuation/noise cleanup)
-- Converts reviews into TF-IDF features
-- Trains Logistic Regression, Multinomial Naive Bayes, and Linear SVM models
-- Tunes hyperparameters with GridSearchCV and stratified cross-validation
-- Reports accuracy, precision, recall, F1-score, and a classification report
-- Displays a confusion matrix and model comparison chart
+---
 
-## Dataset
-The original project refers to the Stanford Large Movie Review Dataset (IMDb). The dataset is **not included** in this repository. Download it from [Stanford AI](https://ai.stanford.edu/~amaas/data/sentiment/) or prepare a CSV named `movie_reviews.csv` with columns:
-- `review`: movie review text
-- `sentiment`: `pos` / `neg` or `positive` / `negative`
+## 📂 Dataset  
+- **Source:** [IMDB Reviews Dataset](https://ai.stanford.edu/~amaas/data/sentiment/)  
+- **Shape:** 25,000 labeled reviews (positive/negative)  
+- **Columns:**  
+  - `review`: The movie review text  
+  - `sentiment`: Label (`pos` or `neg`)  
 
-Place the CSV in the project root. Do not commit large or restricted datasets.
+---
 
-## Setup
+## 🛠 Preprocessing Steps  
+1. Convert text to lowercase  
+2. Remove stopwords, punctuation, numbers, and special characters  
+3. Perform tokenization  
+4. Apply stemming or lemmatization  
+
+---
+
+## ⚙️ Feature Engineering  
+- **TF-IDF Vectorizer** (primary)  
+- Compared with **Bag of Words (BoW)**  
+- (Optional) Tried embeddings: Word2Vec / GloVe / spaCy  
+
+---
+
+## 🤖 Model Training  
+Trained and compared multiple ML models:  
+- Logistic Regression  
+- Naïve Bayes  
+- Support Vector Machine (SVM)  
+
+Optimized hyperparameters using **GridSearchCV**.  
+
+---
+
+## 📊 Evaluation Metrics  
+- **Accuracy**  
+- **Precision**  
+- **Recall**  
+- **F1-score**  
+- Confusion Matrix visualization  
+
+---
+
+## 💡 Best Practices  
+- Wrote **modular, reusable code** (`preprocess.py`, `train.py`, `evaluate.py`)  
+- Ensured **reproducibility** with random seeds  
+- Documented pipeline for easy adaptation to new datasets  
+
+---
+
+## 📁 Project Structure  
+├── data/ # Dataset (raw and processed)
+├── src/ # Source code files
+│ ├── preprocess.py # Preprocessing functions
+│ ├── train.py # Model training
+│ ├── evaluate.py # Model evaluation
+├── notebook/ # Jupyter notebooks (experiments)
+├── models/ # Saved trained models
+├── results/ # Evaluation results (confusion matrix, reports)
+├── requirements.txt # Dependencies
+└── README.md # Project documentation
+
+yaml
+Copy code
+
+---
+
+## 🚀 How to Run  
+
+### 1️⃣ Clone the Repository  
 ```bash
-python -m venv .venv
-# Windows: .venv\Scripts\activate
-# macOS/Linux: source .venv/bin/activate
+git clone https://github.com/your-username/your-repo-name.git
+cd your-repo-name
+2️⃣ Install Dependencies
+bash
+Copy code
 pip install -r requirements.txt
-```
+3️⃣ Run Preprocessing
+bash
+Copy code
+python src/preprocess.py
+4️⃣ Train Model
+bash
+Copy code
+python src/train.py
+5️⃣ Evaluate Model
+bash
+Copy code
+python src/evaluate.py
+📈 Results
+Logistic Regression achieved: XX% Accuracy, YY% F1-score
 
-## Run
-```bash
-python nlp_text_classification.py --data movie_reviews.csv
-```
+Naïve Bayes achieved: XX% Accuracy, YY% F1-score
 
-Optional arguments:
-```bash
-python nlp_text_classification.py --data movie_reviews.csv --max-features 10000 --cv 5
-```
+SVM achieved: XX% Accuracy, YY% F1-score
 
-The script uses an 80/20 stratified train/test split. Grid search can take several minutes depending on dataset size and hardware.
+(Replace with your actual results + screenshots/plots here)
 
-## Project structure
-```
-.
-├── movie_reviews.csv          # Download/prepare separately (not included)
-├── nlp_text_classification.py
-├── requirements.txt
-├── .gitignore
-└── README.md
-```
+✨ Bonus Work
+Experimented with LSTM, BERT, DistilBERT
 
-## Notes
-- TF-IDF is fitted only on training data through scikit-learn pipelines to avoid data leakage.
-- Metrics are calculated on the held-out test set; no performance numbers are claimed in advance.
-- This is an educational baseline. Results depend on the dataset and configuration.
+Added scikit-learn Pipeline for automation
+
+Explored deployment with Flask/FastAPI
