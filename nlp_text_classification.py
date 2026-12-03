@@ -1,7 +1,4 @@
-"""NLP preprocessing and sentiment classification for movie reviews.
-
-Expected CSV columns: review, sentiment (pos/neg or positive/negative).
-"""
+"""NLP preprocessing and sentiment classification for movie reviews."""
 from __future__ import annotations
 import argparse
 import re
@@ -18,11 +15,10 @@ from sklearn.pipeline import Pipeline
 from sklearn.svm import LinearSVC
 
 def preprocess_text(text: str) -> str:
-    """Normalize a review while retaining words and useful word boundaries."""
     text = str(text).lower()
-    text = re.sub(r"https?://\\S+|www\\.\\S+", " ", text)
-    text = re.sub(r"[^a-z\\s]", " ", text)
-    return re.sub(r"\\s+", " ", text).strip()
+    text = re.sub(r"https?://\S+|www\.\S+", " ", text)
+    text = re.sub(r"[^a-z\s]", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
 
 def load_dataset(path: Path):
     if not path.is_file():
@@ -67,7 +63,7 @@ def main():
             ("classifier", classifier),
         ])
         search = GridSearchCV(pipeline, grid, cv=args.cv, scoring="f1", n_jobs=-1, refit=True)
-        print(f"\\nTuning {name}...")
+        print(f"\nTuning {name}...")
         search.fit(X_train, y_train)
         predictions = search.predict(X_test)
         results.append({
@@ -81,7 +77,7 @@ def main():
         print(f"Best parameters: {search.best_params_}")
         print(classification_report(y_test, predictions, target_names=["Negative", "Positive"], zero_division=0))
     comparison = pd.DataFrame(results).sort_values("F1 Score", ascending=False)
-    print("\\nModel comparison:")
+    print("\nModel comparison:")
     print(comparison.to_string(index=False))
     best_name = comparison.iloc[0]["Model"]
     best_predictions = best_estimators[best_name].predict(X_test)
